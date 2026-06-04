@@ -29,8 +29,8 @@ export default function Footer() {
             <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-accent/30 to-cyber/20 font-mono text-base font-bold text-white">
               S
             </span>
-            <span className="text-lg font-semibold tracking-tight text-white">
-              Subhin<span className="text-accent-soft">.</span>tm
+            <span className="text-lg font-bold uppercase tracking-[0.15em] text-white">
+              SUBHIN<span className="text-accent-soft">.</span>TM
             </span>
           </button>
 
