@@ -75,7 +75,7 @@ export default function ThemeSwitcher() {
   };
 
   return (
-    <div ref={ref} className="fixed right-4 top-4 z-[70]">
+    <div ref={ref} className="fixed bottom-4 right-4 z-[70]">
       <button
         onClick={() => setOpen((o) => !o)}
         aria-label="Change color theme"
@@ -88,11 +88,11 @@ export default function ThemeSwitcher() {
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -8, scale: 0.96 }}
+            initial={{ opacity: 0, y: 8, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.96 }}
+            exit={{ opacity: 0, y: 8, scale: 0.96 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute right-0 top-12 w-60 rounded-2xl border border-white/10 bg-ink-850/95 p-2 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-2xl"
+            className="absolute bottom-12 right-0 w-60 rounded-2xl border border-white/10 bg-ink-850/95 p-2 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-2xl"
           >
             <p className="px-3 pb-1.5 pt-1 text-[10px] font-medium uppercase tracking-[0.25em] text-white/40">
               Color Theme

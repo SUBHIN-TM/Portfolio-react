@@ -92,18 +92,6 @@ export const projects: Project[] = [
     },
   },
   {
-    id: 'blogapp',
-    title: 'Blog App',
-    category: 'Full Stack',
-    tagline: 'MERN Blogging Platform',
-    description:
-      'A MERN-stack blogging application with authoring, publishing and reading experiences.',
-    image: img('blogapp.png'),
-    tech: ['React', 'Node.js', 'Express', 'MongoDB'],
-    featured: false,
-    links: { live: 'https://blogpfc.vercel.app/' },
-  },
-  {
     id: 'gamestore',
     title: 'Game Store',
     category: 'Web Design',

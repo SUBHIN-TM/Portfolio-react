@@ -45,17 +45,6 @@ export default function Testimonials() {
                 <p className="text-balance text-lg leading-relaxed text-white/80 sm:text-xl">
                   “{current.quote}”
                 </p>
-                <div className="mt-6 flex items-center justify-center gap-3">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-gradient-to-br from-accent/30 to-cyber/20 text-sm font-bold text-white">
-                    {current.initials}
-                  </span>
-                  <div className="text-left">
-                    <p className="text-sm font-semibold text-white">
-                      {current.name}
-                    </p>
-                    <p className="text-xs text-white/50">{current.role}</p>
-                  </div>
-                </div>
               </motion.div>
             </AnimatePresence>
           </div>
