@@ -11,17 +11,19 @@ export default {
           800: '#12141f',
           700: '#1a1d2b',
         },
+        // Brand colors are driven by CSS variables so the live theme
+        // switcher (data-theme on <html>) can recolor the whole site.
         accent: {
-          DEFAULT: '#7c5cff',
-          soft: '#a78bfa',
-          glow: '#9d7bff',
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
+          soft: 'rgb(var(--accent-soft) / <alpha-value>)',
+          glow: 'rgb(var(--accent-glow) / <alpha-value>)',
         },
         cyber: {
-          DEFAULT: '#22d3ee',
-          soft: '#67e8f9',
+          DEFAULT: 'rgb(var(--cyber) / <alpha-value>)',
+          soft: 'rgb(var(--cyber-soft) / <alpha-value>)',
         },
         lime: {
-          neon: '#c5fb00',
+          neon: 'rgb(var(--lime-neon) / <alpha-value>)',
         },
       },
       fontFamily: {
@@ -33,7 +35,7 @@ export default {
         'grid-faint':
           'linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)',
         'radial-fade':
-          'radial-gradient(ellipse at center, rgba(124,92,255,0.18), transparent 70%)',
+          'radial-gradient(ellipse at center, rgb(var(--accent) / 0.18), transparent 70%)',
       },
       keyframes: {
         'gradient-pan': {

@@ -3,9 +3,70 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
+  /*
+   * Theme palettes. Each color is a space-separated RGB triplet so Tailwind's
+   * `rgb(var(--x) / <alpha-value>)` opacity utilities keep working.
+   * The active palette is selected by the `data-theme` attribute on <html>,
+   * controlled by the ThemeSwitcher button (top-right). `:root` = Default.
+   */
+  :root,
+  [data-theme='default'] {
     --accent: 124 92 255;
+    --accent-soft: 167 139 250;
+    --accent-glow: 157 123 255;
     --cyber: 34 211 238;
+    --cyber-soft: 103 232 249;
+    --lime-neon: 197 251 0;
+  }
+
+  /* Warm Sunset — amber-orange + coral pink */
+  [data-theme='sunset'] {
+    --accent: 255 122 24;
+    --accent-soft: 255 179 71;
+    --accent-glow: 255 152 56;
+    --cyber: 255 61 104;
+    --cyber-soft: 255 122 152;
+    --lime-neon: 255 214 10;
+  }
+
+  /* Emerald & Gold — deep emerald + warm gold */
+  [data-theme='emerald'] {
+    --accent: 16 185 129;
+    --accent-soft: 52 211 153;
+    --accent-glow: 46 230 166;
+    --cyber: 245 196 81;
+    --cyber-soft: 255 224 138;
+    --lime-neon: 163 230 53;
+  }
+
+  /* Sunset Magenta — hot magenta + tangerine */
+  [data-theme='magenta'] {
+    --accent: 244 63 142;
+    --accent-soft: 255 122 176;
+    --accent-glow: 255 95 162;
+    --cyber: 255 138 61;
+    --cyber-soft: 255 178 122;
+    --lime-neon: 255 225 77;
+  }
+
+  /* Terracotta Sand — burnt terracotta + sage */
+  [data-theme='terracotta'] {
+    --accent: 226 104 60;
+    --accent-soft: 240 138 93;
+    --accent-glow: 239 127 79;
+    --cyber: 143 170 107;
+    --cyber-soft: 182 205 148;
+    --lime-neon: 196 217 122;
+  }
+
+  /* Acid Lime — electric lime + hot pink */
+  [data-theme='acidlime'] {
+    --accent: 163 230 53;
+    --accent-soft: 190 242 100;
+    --accent-glow: 197 251 0;
+    --cyber: 244 114 182;
+    --cyber-soft: 249 168 212;
+    --lime-neon: 217 249 157;
   }
 
   * {
@@ -31,7 +92,7 @@
   }
 
   ::selection {
-    background: rgb(124 92 255 / 0.35);
+    background: rgb(var(--accent) / 0.35);
     color: #fff;
   }
 
@@ -43,7 +104,7 @@
     background: #07080d;
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #7c5cff, #22d3ee);
+    background: linear-gradient(180deg, rgb(var(--accent)), rgb(var(--cyber)));
     border-radius: 999px;
     border: 2px solid #07080d;
   }
@@ -75,20 +136,35 @@
 
   .text-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(120deg, #fff 0%, #a78bfa 45%, #22d3ee 100%);
+    background-image: linear-gradient(
+      120deg,
+      #fff 0%,
+      rgb(var(--accent-soft)) 45%,
+      rgb(var(--cyber)) 100%
+    );
   }
 
   .text-gradient-accent {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(120deg, #a78bfa, #7c5cff, #22d3ee);
+    background-image: linear-gradient(
+      120deg,
+      rgb(var(--accent-soft)),
+      rgb(var(--accent)),
+      rgb(var(--cyber))
+    );
   }
 
   .btn-primary {
     @apply relative inline-flex items-center gap-2 overflow-hidden rounded-full
       px-7 py-3.5 text-sm font-semibold text-white transition-transform
       duration-300 will-change-transform;
-    background: linear-gradient(120deg, #7c5cff, #6d4dff 45%, #22d3ee);
-    box-shadow: 0 10px 40px -12px rgb(124 92 255 / 0.7);
+    background: linear-gradient(
+      120deg,
+      rgb(var(--accent)),
+      rgb(var(--accent-glow)) 45%,
+      rgb(var(--cyber))
+    );
+    box-shadow: 0 10px 40px -12px rgb(var(--accent) / 0.7);
   }
 
   .btn-ghost {

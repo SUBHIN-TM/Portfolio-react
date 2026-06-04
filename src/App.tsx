@@ -4,6 +4,7 @@ import MarqueeBand from './components/effects/MarqueeBand';
 import ScrollProgress from './components/ui/ScrollProgress';
 import Preloader from './components/ui/Preloader';
 import CommandPalette from './components/ui/CommandPalette';
+import ThemeSwitcher from './components/ui/ThemeSwitcher';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Hero from './components/sections/Hero';
@@ -27,6 +28,7 @@ export default function App() {
       <AuroraBackground />
       <ScrollProgress />
       <CommandPalette />
+      <ThemeSwitcher />
 
       <Navbar />
 

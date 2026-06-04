@@ -35,6 +35,15 @@
     />
   </head>
   <body>
+    <!-- Apply saved color theme before paint to avoid a flash of the default palette. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('portfolio-theme');
+          if (t) document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
