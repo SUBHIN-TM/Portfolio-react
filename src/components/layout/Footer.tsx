@@ -13,13 +13,6 @@ const socials = [
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-white/5 py-14">
-      {/* Giant wordmark */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-[-2rem] flex justify-center">
-        <span className="select-none bg-gradient-to-b from-white/[0.05] to-transparent bg-clip-text text-[18vw] font-bold leading-none text-transparent">
-          SUBHIN
-        </span>
-      </div>
-
       <div className="container-wide relative z-10">
         <div className="flex flex-col items-center gap-8 text-center">
           <button
@@ -66,8 +59,8 @@ export default function Footer() {
 
           <div className="flex w-full flex-col items-center gap-3 border-t border-white/5 pt-8 sm:flex-row sm:justify-between">
             <p className="text-xs text-white/40">
-              © {new Date().getFullYear()} {profile.name}. Crafted with React,
-              TypeScript & Framer Motion.
+              © {new Date().getFullYear()} {profile.name}. Built with React,
+              TypeScript & Tailwind CSS.
             </p>
             <p className="font-mono text-xs text-white/30">
               Press{' '}
@@ -84,7 +77,7 @@ export default function Footer() {
       <motion.button
         onClick={() => scrollToId('home')}
         whileHover={{ y: -4 }}
-        className="absolute bottom-6 right-6 z-20 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-ink-850/80 text-white backdrop-blur-xl transition-colors hover:border-accent/50"
+        className="absolute bottom-6 right-6 z-20 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-ink-850 text-white transition-colors hover:border-accent/50"
         aria-label="Back to top"
       >
         <ArrowUp className="h-5 w-5" />

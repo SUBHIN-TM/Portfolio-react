@@ -170,19 +170,19 @@
   .btn-ghost {
     @apply inline-flex items-center gap-2 rounded-full border border-white/15
       bg-white/[0.03] px-7 py-3.5 text-sm font-semibold text-white/90
-      backdrop-blur-md transition-colors duration-300 hover:border-white/30
+      transition-colors duration-300 hover:border-white/30
       hover:bg-white/[0.07];
   }
 
   .section-eyebrow {
     @apply inline-flex items-center gap-2 rounded-full border border-white/10
       bg-white/[0.03] px-4 py-1.5 text-xs font-medium uppercase tracking-[0.25em]
-      text-accent-soft backdrop-blur-md;
+      text-accent-soft;
   }
 
   .card-glow {
     @apply relative overflow-hidden rounded-3xl border border-white/10
-      bg-gradient-to-b from-white/[0.06] to-white/[0.02] backdrop-blur-xl;
+      bg-gradient-to-b from-white/[0.06] to-white/[0.02];
   }
 }
 

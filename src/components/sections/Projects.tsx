@@ -66,6 +66,25 @@ function VideoModal({
   );
 }
 
+/**
+ * Cursor spotlight that writes CSS variables straight to the DOM node, so
+ * moving the mouse over a card never re-renders React or the card's motion tree.
+ */
+function useSpotlight() {
+  const hasPointer = useHasPointer();
+  const ref = useRef<HTMLDivElement>(null);
+
+  const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!hasPointer || !el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--spot-x', `${((e.clientX - rect.left) / rect.width) * 100}%`);
+    el.style.setProperty('--spot-y', `${((e.clientY - rect.top) / rect.height) * 100}%`);
+  };
+
+  return { ref, onMouseMove };
+}
+
 /* ------------------------- Featured Spotlight --------------------------- */
 function FeaturedProject({
   project,
@@ -74,25 +93,12 @@ function FeaturedProject({
   project: Project;
   onPlay: (url: string) => void;
 }) {
-  const hasPointer = useHasPointer();
-  const ref = useRef<HTMLDivElement>(null);
-  const [spot, setSpot] = useState({ x: 50, y: 50, active: false });
-
-  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!hasPointer || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    setSpot({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-      active: true,
-    });
-  };
+  const { ref, onMouseMove } = useSpotlight();
 
   return (
     <motion.div
       ref={ref}
-      onMouseMove={onMove}
-      onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
+      onMouseMove={onMouseMove}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
@@ -103,8 +109,8 @@ function FeaturedProject({
       <div
         className="pointer-events-none absolute inset-0 z-20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
-          opacity: spot.active ? 1 : 0,
-          background: `radial-gradient(500px circle at ${spot.x}% ${spot.y}%, rgba(124,92,255,0.15), transparent 45%)`,
+          background:
+            'radial-gradient(500px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(124,92,255,0.15), transparent 45%)',
         }}
       />
 
@@ -115,6 +121,7 @@ function FeaturedProject({
           alt={project.title}
           className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
           loading="lazy"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ink-900/40 lg:bg-gradient-to-l" />
       </div>
@@ -194,19 +201,7 @@ function ProjectCard({
   project: Project;
   onPlay: (url: string) => void;
 }) {
-  const hasPointer = useHasPointer();
-  const ref = useRef<HTMLDivElement>(null);
-  const [spot, setSpot] = useState({ x: 50, y: 50, active: false });
-
-  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!hasPointer || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    setSpot({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-      active: true,
-    });
-  };
+  const { ref, onMouseMove } = useSpotlight();
 
   return (
     <motion.div
@@ -216,17 +211,16 @@ function ProjectCard({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.5 }}
-      onMouseMove={onMove}
-      onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
+      onMouseMove={onMouseMove}
       whileHover={{ y: -8 }}
       className="card-glow group relative flex flex-col overflow-hidden"
     >
       {/* Spotlight */}
       <div
-        className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 z-20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
-          opacity: spot.active ? 1 : 0,
-          background: `radial-gradient(360px circle at ${spot.x}% ${spot.y}%, rgba(34,211,238,0.12), transparent 45%)`,
+          background:
+            'radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(34,211,238,0.12), transparent 45%)',
         }}
       />
 
@@ -236,6 +230,7 @@ function ProjectCard({
           alt={project.title}
           className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
           loading="lazy"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/20 to-transparent" />
 
@@ -246,7 +241,7 @@ function ProjectCard({
               href={project.links.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-ink-950/70 text-white backdrop-blur-md transition-colors hover:bg-accent hover:text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-ink-950/90 text-white transition-colors hover:bg-accent hover:text-white"
               aria-label="Live demo"
             >
               <ArrowUpRight className="h-4 w-4" />
@@ -257,7 +252,7 @@ function ProjectCard({
               href={project.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-ink-950/70 text-white backdrop-blur-md transition-colors hover:bg-white hover:text-ink-950"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-ink-950/90 text-white transition-colors hover:bg-white hover:text-ink-950"
               aria-label="Source code"
             >
               <Github className="h-4 w-4" />
@@ -266,7 +261,7 @@ function ProjectCard({
           {project.links.video && (
             <button
               onClick={() => onPlay(project.links.video!)}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-ink-950/70 text-white backdrop-blur-md transition-colors hover:bg-cyber hover:text-ink-950"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-ink-950/90 text-white transition-colors hover:bg-cyber hover:text-ink-950"
               aria-label="Watch demo"
             >
               <PlayCircle className="h-4 w-4" />

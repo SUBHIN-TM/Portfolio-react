@@ -79,7 +79,7 @@ export default function Skills() {
                   damping: 20,
                 }}
                 whileHover={{ y: -8, scale: 1.06 }}
-                className="group relative flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-3 backdrop-blur-md"
+                className="group relative flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.03] p-3"
               >
                 {/* Glow on hover */}
                 <span
@@ -96,6 +96,7 @@ export default function Skills() {
                     alt={skill.name}
                     className="h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-110"
                     loading="lazy"
+          decoding="async"
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).style.opacity = '0.3';
                     }}

@@ -80,7 +80,7 @@ export default function ThemeSwitcher() {
         onClick={() => setOpen((o) => !o)}
         aria-label="Change color theme"
         aria-expanded={open}
-        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-ink-900/70 text-white/70 backdrop-blur-xl transition-colors hover:text-white"
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-ink-900/95 text-white/70 transition-colors hover:text-white"
       >
         <Palette className="h-[18px] w-[18px]" />
       </button>

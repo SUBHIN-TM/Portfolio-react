@@ -9,22 +9,23 @@ export interface ExperienceItem {
 
 export const experience: ExperienceItem[] = [
   {
-    period: '2024 — Present',
+    period: 'Jul 2024 — Present',
     role: 'MERN Stack Developer',
     company: 'Interval Learning',
     location: 'Malappuram, Kerala',
     summary:
-      'Owning end-to-end development of 4+ production applications powering the company’s internal and student-facing operations.',
+      'Owning end-to-end development of production applications powering the company’s internal and student-facing operations.',
     highlights: [
-      'Built Employee Portal serving 300+ employees',
-      'Shipped Student Portal, Grievance system & company-wide Custom Form Builder',
-      'Engineered an internal Socket.IO chat supporting 200+ concurrent users',
-      'Authored a reusable Material-UI component library & JWT-secured REST APIs',
-      'Deploy & maintain Contabo VPS production servers',
+      'Employee portal (React, Node.js, MySQL) running attendance, tasks & operations for 300+ employees',
+      'Student & learning apps in React and Next.js with lesson, progress and performance dashboards',
+      'Dynamic form builder (Redux Toolkit, MUI Data Grid, Formik, Yup) that replaced paid form tools',
+      'Department-based real-time chat over Socket.IO with automatic group creation',
+      'Rules-based client interaction system and a grievance portal with single sign-on',
+      'Parenting web app & admin panel in a Next.js + TypeScript monorepo with Zod and TanStack Query',
     ],
   },
   {
-    period: '2023 — 2024',
+    period: 'Jul 2023 — Jul 2024',
     role: 'MERN Stack Developer Intern',
     company: 'Self Stack',
     location: 'Calicut, Kerala',

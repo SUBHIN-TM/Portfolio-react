@@ -39,7 +39,7 @@ export default function Navbar() {
         <nav
           className={`flex w-full max-w-5xl items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-500 ${
             scrolled
-              ? 'border border-white/10 bg-ink-900/70 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-2xl'
+              ? 'border border-white/10 bg-ink-900/85 shadow-[0_8px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-md'
               : 'border border-transparent bg-transparent'
           }`}
         >

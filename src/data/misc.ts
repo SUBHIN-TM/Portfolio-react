@@ -59,7 +59,7 @@ export interface Stat {
 }
 
 export const stats: Stat[] = [
-  { value: 2, suffix: '+', label: 'Years of Experience' },
+  { value: 3, suffix: '+', label: 'Years of Experience' },
   { value: 20, suffix: '+', label: 'Projects Completed' },
   { value: 25, suffix: '+', label: 'Technologies Mastered' },
   { value: 300, suffix: '+', label: 'Users Impacted' },

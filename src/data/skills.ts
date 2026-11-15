@@ -25,7 +25,9 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Next.js', icon: si('nextdotjs'), level: 85 },
       { name: 'TypeScript', icon: local('typescript.png'), level: 88 },
       { name: 'JavaScript', icon: local('js.png'), level: 95 },
-      { name: 'Redux', icon: local('redux.svg'), level: 85 },
+      { name: 'Redux Toolkit', icon: local('redux.svg'), level: 85 },
+      { name: 'TanStack Query', icon: si('reactquery'), level: 80 },
+      { name: 'Zod', icon: si('zod'), level: 78 },
       { name: 'Material-UI', icon: si('mui', '00B0FF'), level: 88 },
       { name: 'Tailwind', icon: local('tailwind.svg'), level: 90 },
       { name: 'Bootstrap', icon: local('bootstrap.png'), level: 85 },
@@ -42,6 +44,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'Node.js', icon: local('node-node-js-seeklogo.com.svg'), level: 90 },
       { name: 'Express.js', icon: local('express.png'), level: 90 },
+      { name: 'NestJS', icon: si('nestjs', 'E0234E'), level: 72 },
       { name: 'Socket.IO', icon: si('socketdotio'), level: 85 },
       { name: 'JWT', icon: si('jsonwebtokens'), level: 85 },
       { name: 'C', icon: local('c-programming-language-seeklogo.com.svg'), level: 70 },
@@ -54,6 +57,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'MongoDB', icon: local('database.png'), level: 88 },
       { name: 'MySQL', icon: local('mysql.png'), level: 85 },
+      { name: 'PostgreSQL', icon: si('postgresql', '4169E1'), level: 75 },
     ],
   },
   {
@@ -89,6 +93,12 @@ export const skillCategories: SkillCategory[] = [
     label: 'UI / UX',
     accent: '#c084fc',
     skills: [{ name: 'Figma', icon: local('figma.png'), level: 80 }],
+  },
+  {
+    key: 'ai',
+    label: 'AI',
+    accent: '#a3e635',
+    skills: [{ name: 'Ollama (RAG)', icon: si('ollama'), level: 70 }],
   },
 ];
 

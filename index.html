@@ -9,12 +9,12 @@
     <title>Subhin TM — Full Stack Developer</title>
     <meta
       name="description"
-      content="Subhin TM — Full Stack (MERN) Developer crafting scalable, high-performance web applications with React, Next.js, Node.js, and TypeScript."
+      content="Subhin TM — Full Stack Developer building fast, production-grade web apps end to end with React, Next.js, TypeScript, Node.js and SQL."
     />
     <meta name="author" content="Subhin TM" />
     <meta
       name="keywords"
-      content="Subhin TM, Full Stack Developer, MERN Developer, React Developer, Node.js, TypeScript, Portfolio"
+      content="Subhin TM, Full Stack Developer, Frontend Developer, Backend Developer, React, Next.js, Node.js, TypeScript, Portfolio"
     />
 
     <!-- Open Graph -->
@@ -22,17 +22,28 @@
     <meta property="og:title" content="Subhin TM — Full Stack Developer" />
     <meta
       property="og:description"
-      content="Premium portfolio of Subhin TM, a Full Stack (MERN) Developer building exceptional digital products."
+      content="Portfolio of Subhin TM, a Full Stack Developer building production web apps across frontend and backend."
     />
     <meta property="og:image" content="/images/hero/new.png" />
 
-    <!-- Fonts -->
+    <!-- Hero portrait: start downloading immediately, before JS runs -->
+    <link rel="preload" as="image" href="/images/hero/new.webp" type="image/webp" fetchpriority="high" />
+
+    <!-- Fonts (non-blocking: page paints with fallback font, then swaps) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      />
+    </noscript>
   </head>
   <body>
     <!-- Apply saved color theme before paint to avoid a flash of the default palette. -->

@@ -14,8 +14,8 @@ export default function Achievements() {
           className="card-glow relative overflow-hidden p-8 sm:p-12"
         >
           {/* Glow accents */}
-          <div className="pointer-events-none absolute -left-20 -top-20 h-60 w-60 rounded-full bg-accent/20 blur-[100px]" />
-          <div className="pointer-events-none absolute -bottom-20 -right-20 h-60 w-60 rounded-full bg-cyber/20 blur-[100px]" />
+          <div className="pointer-events-none absolute -left-40 -top-40 h-[30rem] w-[30rem]" style={{ background: 'radial-gradient(circle, rgb(var(--accent) / 0.2), transparent 60%)' }} />
+          <div className="pointer-events-none absolute -bottom-40 -right-40 h-[30rem] w-[30rem]" style={{ background: 'radial-gradient(circle, rgb(var(--cyber) / 0.2), transparent 60%)' }} />
 
           <div className="relative grid grid-cols-2 gap-8 lg:grid-cols-4">
             {stats.map((stat, i) => (

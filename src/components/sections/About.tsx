@@ -52,25 +52,26 @@ export default function About() {
                 alt={profile.name}
                 className="h-full w-full object-cover object-top"
                 loading="lazy"
+          decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 via-transparent to-transparent" />
             </div>
 
             {/* Floating tags */}
             <motion.div
-              className="absolute -right-4 top-8 rounded-2xl border border-white/10 bg-ink-850/85 px-4 py-2.5 shadow-xl backdrop-blur-xl"
+              className="absolute -right-4 top-8 rounded-2xl border border-white/10 bg-ink-850 px-4 py-2.5 shadow-xl"
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity }}
             >
-              <p className="text-xs font-semibold text-white">MERN Stack Developer</p>
+              <p className="text-xs font-semibold text-white">Full Stack Developer</p>
             </motion.div>
             <motion.div
-              className="absolute -left-4 bottom-10 rounded-2xl border border-white/10 bg-ink-850/85 px-4 py-2.5 text-center shadow-xl backdrop-blur-xl"
+              className="absolute -left-4 bottom-10 rounded-2xl border border-white/10 bg-ink-850 px-4 py-2.5 text-center shadow-xl"
               animate={{ y: [0, 10, 0] }}
               transition={{ duration: 5, repeat: Infinity }}
             >
               <p className="text-xs font-semibold text-white">Subhin TM</p>
-              <p className="text-[10px] text-white/50">Calicut, Kerala</p>
+              <p className="text-[10px] text-white/50">Kerala, India</p>
             </motion.div>
           </motion.div>
 
@@ -153,7 +154,7 @@ export default function About() {
                   <p className="text-[10px] uppercase tracking-wider text-white/40">
                     Location
                   </p>
-                  <p className="text-sm text-white">Calicut, Kerala</p>
+                  <p className="text-sm text-white">Kerala, India</p>
                 </div>
               </div>
             </div>

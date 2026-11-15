@@ -1,19 +1,44 @@
-/** Fixed, full-page ambient background: animated aurora blobs + grid + noise. */
+/**
+ * Fixed, full-page ambient background: soft aurora glows + faint grid.
+ *
+ * The glows are radial gradients rather than `filter: blur()` blobs. A large
+ * blur filter on a fixed layer gets re-rasterised while scrolling and was the
+ * main cause of scroll jank; gradients look the same and are nearly free.
+ */
 export default function AuroraBackground() {
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      {/* Base */}
-      <div className="absolute inset-0 bg-ink-950" />
-
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-ink-950"
+      style={{ contain: 'strict' }}
+    >
       {/* Faint grid */}
       <div className="absolute inset-0 bg-grid-faint [background-size:64px_64px] opacity-[0.5] mask-fade-y" />
 
-      {/* Aurora blobs */}
-      <div className="absolute -left-40 top-[-10%] h-[36rem] w-[36rem] rounded-full bg-accent/25 blur-[140px] animate-float-slow" />
-      <div className="absolute right-[-10%] top-[20%] h-[32rem] w-[32rem] rounded-full bg-cyber/20 blur-[150px] animate-float" />
-      <div className="absolute bottom-[-15%] left-[30%] h-[34rem] w-[34rem] rounded-full bg-accent-soft/15 blur-[150px] animate-float-slow" />
+      {/* Aurora glows */}
+      <div
+        className="absolute -left-60 top-[-20%] h-[56rem] w-[56rem] animate-float-slow will-change-transform"
+        style={{
+          background:
+            'radial-gradient(circle, rgb(var(--accent) / 0.22), transparent 62%)',
+        }}
+      />
+      <div
+        className="absolute right-[-20%] top-[10%] h-[52rem] w-[52rem] animate-float will-change-transform"
+        style={{
+          background:
+            'radial-gradient(circle, rgb(var(--cyber) / 0.16), transparent 62%)',
+        }}
+      />
+      <div
+        className="absolute bottom-[-30%] left-[20%] h-[54rem] w-[54rem]"
+        style={{
+          background:
+            'radial-gradient(circle, rgb(var(--accent-soft) / 0.12), transparent 62%)',
+        }}
+      />
 
-      {/* Top vignette */}
+      {/* Top / bottom vignette */}
       <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink-950 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink-950 to-transparent" />
     </div>
