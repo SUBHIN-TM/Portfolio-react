@@ -24,14 +24,13 @@ export default function Skills() {
 
       <div className="container-wide relative z-10">
         <SectionHeading
-          eyebrow="Tech Ecosystem"
+          eyebrow="Tech Stack"
           title={
             <>
-              A galaxy of{' '}
-              <span className="text-gradient-accent">tools I build with</span>
+              The stack <span className="text-gradient-accent">I build with</span>
             </>
           }
-          subtitle="Hover any sphere to bring it to life. Filter by discipline to explore the stack."
+          subtitle="Frontend, backend, data and infrastructure, filtered by area."
         />
 
         {/* Category tabs */}
@@ -91,16 +90,25 @@ export default function Skills() {
                   style={{ borderColor: skill.accent }}
                 />
                 <div className="relative flex h-11 w-11 items-center justify-center">
-                  <img
-                    src={skill.icon}
-                    alt={skill.name}
-                    className="h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-110"
-                    loading="lazy"
-          decoding="async"
-                    onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).style.opacity = '0.3';
-                    }}
-                  />
+                  {skill.icon ? (
+                    <img
+                      src={skill.icon}
+                      alt=""
+                      className="h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-110"
+                      loading="lazy"
+                      decoding="async"
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).style.opacity = '0.3';
+                      }}
+                    />
+                  ) : (
+                    <span
+                      className="flex h-9 w-9 items-center justify-center rounded-lg border font-mono text-xs font-bold transition-transform duration-300 group-hover:scale-110"
+                      style={{ borderColor: `${skill.accent}66`, color: skill.accent, background: `${skill.accent}1a` }}
+                    >
+                      {skill.name.replace(/[^A-Za-z0-9 ]/g, '').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()}
+                    </span>
+                  )}
                 </div>
                 <span className="relative text-center text-[11px] font-medium text-white/70 transition-colors group-hover:text-white">
                   {skill.name}

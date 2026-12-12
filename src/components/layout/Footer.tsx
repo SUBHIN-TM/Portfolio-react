@@ -62,13 +62,7 @@ export default function Footer() {
               © {new Date().getFullYear()} {profile.name}. Built with React,
               TypeScript & Tailwind CSS.
             </p>
-            <p className="font-mono text-xs text-white/30">
-              Press{' '}
-              <kbd className="rounded border border-white/15 px-1.5 py-0.5">
-                ⌘ K
-              </kbd>{' '}
-              to navigate
-            </p>
+            <p className="text-xs text-white/30">{profile.location}</p>
           </div>
         </div>
       </div>

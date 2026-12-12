@@ -7,7 +7,7 @@ import {
   useMotionValue,
   useSpring,
 } from 'framer-motion';
-import { ArrowRight, Github, Linkedin, FileText, MapPin, Sparkles } from 'lucide-react';
+import { ArrowRight, Github, Linkedin, FileText, MapPin } from 'lucide-react';
 import { profile } from '../../data/profile';
 import { scrollToId } from '../../lib/utils';
 import { useHasPointer } from '../../hooks/useHooks';
@@ -262,20 +262,6 @@ export default function Hero() {
                   <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" />
                 </div>
 
-                {/* Floating badge */}
-                <motion.div
-                  className="absolute -left-6 top-8 [transform:translateZ(60px)]"
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                >
-                  <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-ink-850 px-3 py-2 shadow-xl">
-                    <Sparkles className="h-4 w-4 text-cyber" />
-                    <div className="text-left">
-                      <p className="text-xs font-semibold text-white">Software</p>
-                      <p className="text-[10px] text-white/50">Engineer</p>
-                    </div>
-                  </div>
-                </motion.div>
 
                 <motion.div
                   className="absolute -right-4 bottom-10 [transform:translateZ(80px)]"

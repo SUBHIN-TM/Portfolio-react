@@ -12,12 +12,26 @@ const MarqueeBand = lazy(() => import('./components/effects/MarqueeBand'));
 const Experience = lazy(() => import('./components/sections/Experience'));
 const Skills = lazy(() => import('./components/sections/Skills'));
 const Projects = lazy(() => import('./components/sections/Projects'));
-const Services = lazy(() => import('./components/sections/Services'));
-const Testimonials = lazy(() => import('./components/sections/Testimonials'));
 const Contact = lazy(() => import('./components/sections/Contact'));
 const Footer = lazy(() => import('./components/layout/Footer'));
-const CommandPalette = lazy(() => import('./components/ui/CommandPalette'));
 const ThemeSwitcher = lazy(() => import('./components/ui/ThemeSwitcher'));
+
+// Start fetching the lazy sections as soon as the hero has painted, so
+// they are ready before the user scrolls or clicks a nav link.
+if (typeof window !== 'undefined') {
+  const preload = () => {
+    import('./components/sections/About');
+    import('./components/sections/Achievements');
+    import('./components/effects/MarqueeBand');
+    import('./components/sections/Experience');
+    import('./components/sections/Projects');
+    import('./components/sections/Skills');
+    import('./components/sections/Contact');
+    import('./components/layout/Footer');
+  };
+  if (document.readyState === 'complete') setTimeout(preload, 0);
+  else window.addEventListener('load', preload, { once: true });
+}
 
 export default function App() {
   return (
@@ -35,17 +49,14 @@ export default function App() {
           <Achievements />
           <MarqueeBand />
           <Experience />
-          <Skills />
           <Projects />
-          <Services />
-          <Testimonials />
+          <Skills />
           <Contact />
         </Suspense>
       </main>
 
       <Suspense fallback={null}>
         <Footer />
-        <CommandPalette />
         <ThemeSwitcher />
       </Suspense>
     </>

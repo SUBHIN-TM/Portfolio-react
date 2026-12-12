@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Command, Menu, X } from 'lucide-react';
+import { FileText, Menu, X } from 'lucide-react';
 import { navLinks, profile } from '../../data/profile';
 import { useActiveSection } from '../../hooks/useHooks';
 import { scrollToId } from '../../lib/utils';
@@ -22,18 +22,12 @@ export default function Navbar() {
     setMobileOpen(false);
   };
 
-  const openPalette = () => {
-    window.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'k', ctrlKey: true })
-    );
-  };
-
   return (
     <>
       <motion.header
-        initial={{ y: -80, opacity: 0 }}
+        initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4"
       >
         <nav
@@ -86,13 +80,15 @@ export default function Navbar() {
 
           {/* Right actions */}
           <div className="flex items-center gap-2">
-            <button
-              onClick={openPalette}
-              className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/50 transition-colors hover:text-white md:flex"
-              aria-label="Open command palette"
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white md:inline-flex"
             >
-              <Command className="h-4 w-4" />
-            </button>
+              <FileText className="h-4 w-4" />
+              Resume
+            </a>
 
             {/* Mobile toggle */}
             <button

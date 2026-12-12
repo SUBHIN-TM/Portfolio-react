@@ -7,6 +7,7 @@ export interface ExperienceItem {
   highlights: string[];
 }
 
+// Mirrors the Experience section of "Subhin TM - Full Stack Developer CV".
 export const experience: ExperienceItem[] = [
   {
     period: 'Jul 2024 — Present',
@@ -14,29 +15,29 @@ export const experience: ExperienceItem[] = [
     company: 'Interval Learning',
     location: 'Malappuram, Kerala',
     summary:
-      'Owning end-to-end development of production applications powering the company’s internal and student-facing operations.',
+      'Building and running the company’s internal platforms and client-facing learning apps, end to end.',
     highlights: [
-      'Employee portal (React, Node.js, MySQL) running attendance, tasks & operations for 300+ employees',
-      'Student & learning apps in React and Next.js with lesson, progress and performance dashboards',
+      'Employee portal (React, Node.js, MySQL) running attendance, tasks and operations for 300+ employees',
+      'Student and learning apps in React and Next.js, with ApexCharts dashboards, lazy loading and code splitting',
+      'Rules-based client interaction system and a grievance portal with single sign-on via secure token handoff',
       'Dynamic form builder (Redux Toolkit, MUI Data Grid, Formik, Yup) that replaced paid form tools',
       'Department-based real-time chat over Socket.IO with automatic group creation',
-      'Rules-based client interaction system and a grievance portal with single sign-on',
-      'Parenting web app & admin panel in a Next.js + TypeScript monorepo with Zod and TanStack Query',
+      'Reusable REST APIs and JWT authentication across platforms; deploy and maintain apps on Contabo Linux VPS',
+      'Pregnancy and parenting web app in a Next.js, TypeScript and Tailwind monorepo with Zod and TanStack Query',
+      'Mentor junior developers and coordinate tasks for delivery',
     ],
   },
   {
     period: 'Jul 2023 — Jul 2024',
-    role: 'MERN Stack Developer Intern',
+    role: 'MERN Stack Intern',
     company: 'Self Stack',
     location: 'Calicut, Kerala',
-    summary:
-      'Delivered full-featured customer-facing platforms from Figma mockups to production.',
+    summary: 'Built full-stack customer-facing platforms from design to deployment.',
     highlights: [
-      'E-Commerce platform with Razorpay payments, order workflows & invoicing',
-      'Automated notification system across the order lifecycle',
-      'Cinema Ticket Booking app with real-time seat-locking',
-      'Social Blogging platform with Google OAuth',
-      'Translated Figma designs into pixel-accurate, responsive interfaces',
+      'E-commerce platform (Node.js, Express, MongoDB) with Razorpay payments, order workflows and invoicing',
+      'Automated notifications across the order lifecycle',
+      'Cinema ticket booking app with seat locking to prevent double bookings, cancellations and email confirmations',
+      'Social blogging platform with posts, likes, comments, sharing and Google OAuth login',
     ],
   },
 ];

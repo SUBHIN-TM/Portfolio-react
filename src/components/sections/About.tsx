@@ -1,24 +1,25 @@
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Code2, Rocket, Database } from 'lucide-react';
+import { Mail, Phone, MapPin, Building2, PiggyBank, Workflow } from 'lucide-react';
 import { profile } from '../../data/profile';
 import SectionHeading from '../ui/SectionHeading';
 import Magnetic from '../ui/Magnetic';
 
+// Key achievements from the CV.
 const highlights = [
   {
-    icon: Code2,
-    title: 'Clean Architecture',
-    text: 'Reusable component libraries & maintainable, scalable codebases.',
+    icon: Building2,
+    title: 'Digitalised operations',
+    text: 'Replaced manual Excel workflows with portal modules used by 300+ employees.',
   },
   {
-    icon: Database,
-    title: 'Full-Stack Depth',
-    text: 'RESTful APIs, JWT auth, MongoDB & MySQL — front to back.',
+    icon: PiggyBank,
+    title: 'Cut tool costs',
+    text: 'In-house form builder replaced paid form services and kept data private.',
   },
   {
-    icon: Rocket,
-    title: 'Performance First',
-    text: 'Fast, responsive, production-grade delivery on real servers.',
+    icon: Workflow,
+    title: 'Automated follow-ups',
+    text: 'Rules-based task generation replaced manual tracking of client interactions.',
   },
 ];
 
@@ -63,7 +64,7 @@ export default function About() {
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity }}
             >
-              <p className="text-xs font-semibold text-white">Full Stack Developer</p>
+              <p className="text-xs font-semibold text-white">Software Engineer</p>
             </motion.div>
             <motion.div
               className="absolute -left-4 bottom-10 rounded-2xl border border-white/10 bg-ink-850 px-4 py-2.5 text-center shadow-xl"
@@ -83,8 +84,8 @@ export default function About() {
             transition={{ duration: 0.7 }}
           >
             <h3 className="text-2xl font-semibold text-white sm:text-3xl">
-              Professional{' '}
-              <span className="text-gradient-accent">Full Stack Developer</span>
+              Full Stack{' '}
+              <span className="text-gradient-accent">Software Engineer</span>
             </h3>
             <p className="mt-5 text-base leading-relaxed text-white/60">
               {profile.bio}

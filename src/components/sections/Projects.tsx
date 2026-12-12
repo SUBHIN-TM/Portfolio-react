@@ -1,28 +1,13 @@
-import { forwardRef, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  Github,
-  ArrowUpRight,
-  PlayCircle,
-  Star,
-  X,
-} from 'lucide-react';
-import {
-  projects,
-  projectCategories,
-  type Project,
-} from '../../data/projects';
+import { Github, ArrowUpRight, PlayCircle, X, Lock, CheckCircle2, TrendingUp } from 'lucide-react';
+import { projects, projectGroups, type Project, type ProjectStatus } from '../../data/projects';
 import SectionHeading from '../ui/SectionHeading';
+import ProjectPreview from '../ui/ProjectPreview';
 import { useHasPointer } from '../../hooks/useHooks';
 
 /* ----------------------------- Video Modal ----------------------------- */
-function VideoModal({
-  url,
-  onClose,
-}: {
-  url: string | null;
-  onClose: () => void;
-}) {
+function VideoModal({ url, onClose }: { url: string | null; onClose: () => void }) {
   return (
     <AnimatePresence>
       {url && (
@@ -32,10 +17,7 @@ function VideoModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <div
-            className="absolute inset-0 bg-ink-950/85 backdrop-blur-md"
-            onClick={onClose}
-          />
+          <div className="absolute inset-0 bg-ink-950/85 backdrop-blur-md" onClick={onClose} />
           <motion.div
             className="relative w-full max-w-xl"
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -66,14 +48,12 @@ function VideoModal({
   );
 }
 
-/**
- * Cursor spotlight that writes CSS variables straight to the DOM node, so
- * moving the mouse over a card never re-renders React or the card's motion tree.
- */
+/* ------------------------------ Helpers -------------------------------- */
+
+/** Cursor spotlight via CSS variables: no React re-render on mouse move. */
 function useSpotlight() {
   const hasPointer = useHasPointer();
   const ref = useRef<HTMLDivElement | null>(null);
-
   const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = ref.current;
     if (!hasPointer || !el) return;
@@ -81,235 +61,187 @@ function useSpotlight() {
     el.style.setProperty('--spot-x', `${((e.clientX - rect.left) / rect.width) * 100}%`);
     el.style.setProperty('--spot-y', `${((e.clientY - rect.top) / rect.height) * 100}%`);
   };
-
   return { ref, onMouseMove };
 }
 
-/* ------------------------- Featured Spotlight --------------------------- */
-function FeaturedProject({
-  project,
-  onPlay,
-}: {
-  project: Project;
-  onPlay: (url: string) => void;
-}) {
-  const { ref, onMouseMove } = useSpotlight();
+const statusStyle: Record<ProjectStatus, string> = {
+  'In production': 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
+  Completed: 'border-violet-400/30 bg-violet-400/10 text-violet-300',
+  'Open source': 'border-sky-400/30 bg-sky-400/10 text-sky-300',
+  Shipped: 'border-white/15 bg-white/5 text-white/60',
+};
 
+function StatusBadge({ status }: { status: ProjectStatus }) {
   return (
-    <motion.div
+    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${statusStyle[status]}`}>
+      <span className="h-1.5 w-1.5 rounded-full bg-current" />
+      {status}
+    </span>
+  );
+}
+
+function Visual({ project }: { project: Project }) {
+  return project.image ? (
+    <img
+      src={project.image}
+      alt={project.title}
+      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+      loading="lazy"
+      decoding="async"
+    />
+  ) : (
+    <ProjectPreview kind={project.preview} />
+  );
+}
+
+function Links({ project, onPlay }: { project: Project; onPlay: (url: string) => void }) {
+  const { live, github, video } = project.links;
+  if (!live && !github && !video) {
+    return (
+      <span className="inline-flex items-center gap-1.5 text-xs text-white/40">
+        <Lock className="h-3.5 w-3.5" />
+        Private company project
+      </span>
+    );
+  }
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {live && (
+        <a href={live} target="_blank" rel="noopener noreferrer" className="btn-primary !px-5 !py-2.5 text-xs">
+          Live demo <ArrowUpRight className="h-3.5 w-3.5" />
+        </a>
+      )}
+      {github && (
+        <a href={github} target="_blank" rel="noopener noreferrer" className="btn-ghost !px-5 !py-2.5 text-xs">
+          <Github className="h-3.5 w-3.5" /> Source
+        </a>
+      )}
+      {video && (
+        <button onClick={() => onPlay(video)} className="btn-ghost !px-5 !py-2.5 text-xs">
+          <PlayCircle className="h-3.5 w-3.5" /> Demo video
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Tech({ tech }: { tech: string[] }) {
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {tech.map((t) => (
+        <span key={t} className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[11px] text-white/60">
+          {t}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function Built({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-1.5">
+      {items.map((b) => (
+        <li key={b} className="flex items-start gap-2 text-sm leading-relaxed text-white/65">
+          <CheckCircle2 className="mt-[3px] h-3.5 w-3.5 shrink-0 text-accent-soft" />
+          <span>{b}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Impact({ text }: { text: string }) {
+  return (
+    <p className="flex items-start gap-2 rounded-xl border border-emerald-400/15 bg-emerald-400/[0.06] px-3 py-2 text-sm text-emerald-200/90">
+      <TrendingUp className="mt-[3px] h-3.5 w-3.5 shrink-0" />
+      {text}
+    </p>
+  );
+}
+
+function Header({ project, big }: { project: Project; big?: boolean }) {
+  return (
+    <div>
+      <div className="flex flex-wrap items-center gap-2">
+        <StatusBadge status={project.status} />
+        <span className="text-[11px] uppercase tracking-wider text-white/40">{project.context}</span>
+      </div>
+      <h4 className={`mt-3 font-bold tracking-tight text-white ${big ? 'text-3xl sm:text-4xl' : 'text-xl'}`}>
+        {project.title}
+      </h4>
+      <p className="mt-1 text-sm font-medium text-accent-soft">{project.tagline}</p>
+      <p className="mt-3 text-sm leading-relaxed text-white/60">{project.summary}</p>
+    </div>
+  );
+}
+
+/* ---------------------------- Featured card ---------------------------- */
+function FeaturedProject({ project, onPlay }: { project: Project; onPlay: (url: string) => void }) {
+  const { ref, onMouseMove } = useSpotlight();
+  return (
+    <motion.article
       ref={ref}
       onMouseMove={onMouseMove}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.7 }}
-      className="card-glow group relative grid gap-0 overflow-hidden lg:grid-cols-2"
+      transition={{ duration: 0.6 }}
+      className="card-glow group relative grid overflow-hidden lg:grid-cols-[1.05fr_1fr]"
     >
-      {/* Cursor spotlight */}
       <div
         className="pointer-events-none absolute inset-0 z-20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{
-          background:
-            'radial-gradient(500px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(124,92,255,0.15), transparent 45%)',
-        }}
+        style={{ background: 'radial-gradient(500px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(var(--accent) / 0.12), transparent 45%)' }}
       />
-
-      {/* Image */}
-      <div className="relative aspect-[16/11] overflow-hidden lg:aspect-auto">
-        <img
-          src={project.image}
-          alt={project.title}
-          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-          loading="lazy"
-          decoding="async"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent to-ink-900/40 lg:bg-gradient-to-l" />
+      <div className="relative aspect-[16/11] overflow-hidden border-b border-white/5 lg:aspect-auto lg:border-b-0 lg:border-r">
+        <Visual project={project} />
       </div>
-
-      {/* Content */}
-      <div className="relative z-10 flex flex-col justify-center p-7 sm:p-10">
-        <div className="mb-4 flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-xs font-medium text-amber-300">
-            <Star className="h-3 w-3 fill-amber-300" /> Featured
-          </span>
-          <span className="text-xs uppercase tracking-wider text-white/40">
-            {project.tagline}
-          </span>
-        </div>
-
-        <h3 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          {project.title}
-        </h3>
-        <p className="mt-4 max-w-md text-sm leading-relaxed text-white/60">
-          {project.description}
-        </p>
-
-        <div className="mt-5 flex flex-wrap gap-2">
-          {project.tech.map((t) => (
-            <span
-              key={t}
-              className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-white/60"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-7 flex flex-wrap items-center gap-3">
-          {project.links.live && (
-            <a
-              href={project.links.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary !py-3 text-sm"
-            >
-              Live Demo
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-          )}
-          {project.links.github && (
-            <a
-              href={project.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost !py-3 text-sm"
-            >
-              <Github className="h-4 w-4" />
-              Source
-            </a>
-          )}
-          {project.links.video && (
-            <button
-              onClick={() => onPlay(project.links.video!)}
-              className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-white/80 transition-colors hover:border-accent/50 hover:text-white"
-              aria-label="Watch demo video"
-            >
-              <PlayCircle className="h-5 w-5" />
-            </button>
-          )}
-        </div>
+      <div className="relative z-10 flex flex-col gap-5 p-6 sm:p-9">
+        <Header project={project} big />
+        <Built items={project.built} />
+        {project.impact && <Impact text={project.impact} />}
+        <Tech tech={project.tech} />
+        <Links project={project} onPlay={onPlay} />
       </div>
-    </motion.div>
+    </motion.article>
   );
 }
 
-/* ----------------------------- Grid Card ------------------------------- */
-// forwardRef: AnimatePresence mode="popLayout" passes a ref to measure the card.
-const ProjectCard = forwardRef<
-  HTMLDivElement,
-  { project: Project; onPlay: (url: string) => void }
->(function ProjectCard({ project, onPlay }, forwardedRef) {
+/* ------------------------------ Grid card ------------------------------ */
+function ProjectCard({ project, onPlay, index }: { project: Project; onPlay: (url: string) => void; index: number }) {
   const { ref, onMouseMove } = useSpotlight();
-
-  const setRefs = (el: HTMLDivElement | null) => {
-    ref.current = el;
-    if (typeof forwardedRef === 'function') forwardedRef(el);
-    else if (forwardedRef) forwardedRef.current = el;
-  };
-
   return (
-    <motion.div
-      ref={setRefs}
-      layout
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.5 }}
+    <motion.article
+      ref={ref}
       onMouseMove={onMouseMove}
-      whileHover={{ y: -8 }}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
       className="card-glow group relative flex flex-col overflow-hidden"
     >
-      {/* Spotlight */}
       <div
         className="pointer-events-none absolute inset-0 z-20 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{
-          background:
-            'radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(34,211,238,0.12), transparent 45%)',
-        }}
+        style={{ background: 'radial-gradient(380px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(var(--cyber) / 0.1), transparent 45%)' }}
       />
-
-      <div className="relative aspect-[16/10] overflow-hidden">
-        <img
-          src={project.image}
-          alt={project.title}
-          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
-          loading="lazy"
-          decoding="async"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/20 to-transparent" />
-
-        {/* Hover actions */}
-        <div className="absolute inset-x-0 bottom-0 z-30 flex translate-y-4 items-center gap-2 p-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-          {project.links.live && (
-            <a
-              href={project.links.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-ink-950/90 text-white transition-colors hover:bg-accent hover:text-white"
-              aria-label="Live demo"
-            >
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-          )}
-          {project.links.github && (
-            <a
-              href={project.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-ink-950/90 text-white transition-colors hover:bg-white hover:text-ink-950"
-              aria-label="Source code"
-            >
-              <Github className="h-4 w-4" />
-            </a>
-          )}
-          {project.links.video && (
-            <button
-              onClick={() => onPlay(project.links.video!)}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-ink-950/90 text-white transition-colors hover:bg-cyber hover:text-ink-950"
-              aria-label="Watch demo"
-            >
-              <PlayCircle className="h-4 w-4" />
-            </button>
-          )}
+      <div className="relative aspect-[16/9] overflow-hidden border-b border-white/5">
+        <Visual project={project} />
+      </div>
+      <div className="relative z-10 flex flex-1 flex-col gap-4 p-6">
+        <Header project={project} />
+        <Built items={project.built.slice(0, 3)} />
+        {project.impact && <Impact text={project.impact} />}
+        <div className="mt-auto space-y-4 pt-1">
+          <Tech tech={project.tech} />
+          <Links project={project} onPlay={onPlay} />
         </div>
       </div>
-
-      <div className="relative z-10 flex flex-1 flex-col p-5">
-        <span className="text-[11px] uppercase tracking-wider text-accent-soft">
-          {project.tagline}
-        </span>
-        <h3 className="mt-1.5 text-lg font-semibold text-white transition-colors group-hover:text-cyber">
-          {project.title}
-        </h3>
-        <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-white/50">
-          {project.description}
-        </p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {project.tech.slice(0, 4).map((t) => (
-            <span
-              key={t}
-              className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[10px] text-white/55"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-    </motion.div>
+    </motion.article>
   );
-});
+}
 
 /* ------------------------------ Section -------------------------------- */
 export default function Projects() {
-  const [filter, setFilter] = useState<(typeof projectCategories)[number]>('All');
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
-
-  const featured = projects.filter((p) => p.featured);
-  const heroProject = featured[0];
-
-  const rest = projects.filter((p) => p.id !== heroProject?.id);
-  const filtered =
-    filter === 'All' ? rest : rest.filter((p) => p.category === filter);
 
   return (
     <section id="projects" className="relative py-28 sm:py-32">
@@ -318,59 +250,35 @@ export default function Projects() {
           eyebrow="Selected Work"
           title={
             <>
-              Projects that{' '}
-              <span className="text-gradient-accent">solve real problems</span>
+              Products I’ve <span className="text-gradient-accent">built and shipped</span>
             </>
           }
-          subtitle="From full-stack platforms to crafted interfaces — a showcase of what I love to build."
+          subtitle="Production systems used every day, and full products I’ve built on my own."
         />
 
-        {/* Featured spotlight */}
-        {heroProject && (
-          <div className="mt-14">
-            <FeaturedProject project={heroProject} onPlay={setVideoUrl} />
-          </div>
-        )}
+        {projectGroups.map((group, gi) => {
+          const items = projects.filter((p) => p.group === group.key);
+          const featured = items.find((p) => p.featured);
+          const rest = items.filter((p) => p !== featured);
+          return (
+            <div key={group.key} className={gi === 0 ? 'mt-14' : 'mt-24'}>
+              <div className="mb-8 flex flex-col gap-1 border-l-2 border-accent/60 pl-4">
+                <h3 className="text-2xl font-semibold text-white">{group.title}</h3>
+                <p className="text-sm text-white/50">{group.subtitle}</p>
+              </div>
 
-        {/* Filters */}
-        <div className="mt-16 flex flex-wrap justify-center gap-2">
-          {projectCategories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setFilter(cat)}
-              className={`relative rounded-full px-5 py-2 text-sm font-medium transition-colors ${
-                filter === cat
-                  ? 'text-white'
-                  : 'text-white/50 hover:text-white/80'
-              }`}
-            >
-              {filter === cat && (
-                <motion.span
-                  layoutId="project-filter"
-                  className="absolute inset-0 rounded-full border border-white/15 bg-white/10"
-                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                />
+              {featured && <FeaturedProject project={featured} onPlay={setVideoUrl} />}
+
+              {rest.length > 0 && (
+                <div className={`grid gap-6 md:grid-cols-2 ${rest.length === 3 ? 'xl:grid-cols-3' : ''} ${featured ? 'mt-6' : ''}`}>
+                  {rest.map((project, i) => (
+                    <ProjectCard key={project.id} project={project} onPlay={setVideoUrl} index={i} />
+                  ))}
+                </div>
               )}
-              <span className="relative">{cat}</span>
-            </button>
-          ))}
-        </div>
-
-        {/* Grid */}
-        <motion.div
-          layout
-          className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          <AnimatePresence mode="popLayout">
-            {filtered.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onPlay={setVideoUrl}
-              />
-            ))}
-          </AnimatePresence>
-        </motion.div>
+            </div>
+          );
+        })}
       </div>
 
       <VideoModal url={videoUrl} onClose={() => setVideoUrl(null)} />

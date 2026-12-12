@@ -1,18 +1,36 @@
-export type ProjectCategory =
-  | 'Full Stack'
-  | 'Frontend'
-  | 'Web Design'
-  | 'JavaScript';
+/**
+ * Portfolio projects, written as short case studies.
+ *
+ * Company projects are private, so they have no live/source links and use a
+ * generated UI preview instead of a screenshot. To use a real screenshot,
+ * drop a WebP into public/images/projects/ and set `image`.
+ */
+
+export type ProjectGroup = 'work' | 'building';
+
+export type ProjectStatus = 'In production' | 'Completed' | 'Open source' | 'Shipped';
+
+/** Which illustrated preview to draw when there is no screenshot. */
+export type PreviewKind = 'hrms' | 'analytics' | 'form' | 'map' | 'mobile' | 'ai';
 
 export interface Project {
   id: string;
   title: string;
-  category: ProjectCategory;
+  group: ProjectGroup;
+  status: ProjectStatus;
+  /** Where it was built, e.g. company name or "Personal project". */
+  context: string;
   tagline: string;
-  description: string;
-  image: string;
+  /** One or two sentences: the problem and what the product does. */
+  summary: string;
+  /** What I built — the concrete engineering. */
+  built: string[];
+  /** Outcome, when there is one worth stating. */
+  impact?: string;
   tech: string[];
-  featured: boolean;
+  featured?: boolean;
+  image?: string;
+  preview: PreviewKind;
   links: {
     live?: string;
     github?: string;
@@ -20,185 +38,180 @@ export interface Project {
   };
 }
 
-const img = (file: string) => `/images/projects/${file}`;
-
 export const projects: Project[] = [
+  /* ------------------------------ Company work ----------------------------- */
+  {
+    id: 'hrms',
+    title: 'Employee Portal & HRMS',
+    group: 'work',
+    status: 'In production',
+    context: 'Interval Learning',
+    tagline: 'Internal operations platform',
+    summary:
+      'The company’s central portal for attendance, task tracking and day-to-day operations, used by 300+ employees. It replaced manual Excel workflows with centralised modules.',
+    built: [
+      'Attendance, task-tracking and operations modules on React, Node.js and MySQL',
+      'Reusable UI components and REST APIs that make each new module faster to ship',
+      'Department-based real-time chat over Socket.IO with automatic group creation',
+      'Rules-based client interaction system that generates staff task lists, plus a management progress dashboard',
+      'Grievance ticketing portal with single sign-on via secure token handoff',
+    ],
+    impact: 'Digitalised operations for 300+ employees and automated staff follow-ups.',
+    tech: ['React', 'Node.js', 'Express', 'MySQL', 'Socket.IO', 'JWT', 'Material UI'],
+    featured: true,
+    preview: 'hrms',
+    links: {},
+  },
+  {
+    id: 'student-portal',
+    title: 'Student & Learning Portal',
+    group: 'work',
+    status: 'In production',
+    context: 'Interval Learning',
+    tagline: 'Client-facing learning apps',
+    summary:
+      'Student-facing apps for lessons, progress and performance tracking, with interactive dashboards for students and staff.',
+    built: [
+      'Interactive dashboards with ApexCharts for lesson progress and performance',
+      'Built in React and Next.js with a responsive UI',
+      'Lazy loading and code splitting (React.lazy, Next.js dynamic imports) to keep pages fast',
+    ],
+    tech: ['React', 'Next.js', 'ApexCharts', 'REST APIs'],
+    preview: 'analytics',
+    links: {},
+  },
+  {
+    id: 'form-builder',
+    title: 'Dynamic Form Builder',
+    group: 'work',
+    status: 'In production',
+    context: 'Interval Learning',
+    tagline: 'In-house replacement for paid form tools',
+    summary:
+      'A company-wide form builder: teams design forms, collect responses and export them, without sending data to third-party services.',
+    built: [
+      'Form designer with field validation using Formik and Yup',
+      'Response management in MUI Data Grid with Excel and PDF export',
+      'QR code scanning for on-site data capture',
+      'Global state with Redux Toolkit',
+    ],
+    impact: 'Replaced paid third-party form services company-wide and kept data in-house.',
+    tech: ['React', 'Redux Toolkit', 'MUI Data Grid', 'Formik', 'Yup'],
+    preview: 'form',
+    links: {},
+  },
+  {
+    id: 'parenting-app',
+    title: 'Pregnancy & Parenting App',
+    group: 'work',
+    status: 'In production',
+    context: 'Interval Learning',
+    tagline: 'Web app + admin panel',
+    summary:
+      'A pregnancy and parenting web app with an admin panel, built as a typed monorepo.',
+    built: [
+      'Next.js, TypeScript and Tailwind CSS in a monorepo shared by the app and admin panel',
+      'Shared, Zod-validated types across the monorepo',
+      'TanStack Query for server state and caching',
+    ],
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Zod', 'TanStack Query'],
+    preview: 'mobile',
+    links: {},
+  },
+
+  /* ------------------------------ Own products ------------------------------ */
+  {
+    id: 'trackfleet',
+    title: 'TrackFleet',
+    group: 'building',
+    status: 'Completed',
+    context: 'Personal product',
+    tagline: 'Multi-tenant vehicle tracking SaaS',
+    summary:
+      'School-bus tracking, designed to expand to hospitals and companies. Drivers stream live GPS, parents watch the bus on a live map and get boarded, dropped and no-show alerts.',
+    built: [
+      'Node.js/Express API with Prisma, PostgreSQL and Socket.IO for live location updates',
+      'Multi-tenant data model: every query is isolated by tenant, trip events are append-only',
+      'Admin, parent and super-admin web apps in React, Vite and MUI, with MapLibre maps and Recharts',
+      'React Native (Expo) driver app with background location and boarding scans',
+      'Safety “sweep check” that blocks ending a trip while any student is still on board',
+    ],
+    tech: ['React', 'React Native', 'MapLibre', 'Socket.IO', 'Prisma', 'PostgreSQL', 'Recharts'],
+    featured: true,
+    preview: 'map',
+    links: { github: 'https://github.com/SUBHIN-TM/TrackFleet' },
+  },
+  {
+    id: 'parppidam',
+    title: 'Parppidam',
+    group: 'building',
+    status: 'Completed',
+    context: 'Personal product',
+    tagline: 'Stays, roommates & rentals',
+    summary:
+      'Find your next stay, roommate or rental space. Seekers and owners use the mobile app; the web app hosts the public site and the admin dashboard.',
+    built: [
+      'Express REST API on PostgreSQL with real-time chat over Socket.IO',
+      'Media uploads behind a storage interface, using S3 presigned URLs',
+      'Google sign-in alongside JWT authentication',
+      'React Native (Expo) app with maps, and a Next.js (App Router, Tailwind) web app',
+    ],
+    tech: ['React Native', 'Next.js', 'Express', 'PostgreSQL', 'Socket.IO', 'AWS S3'],
+    preview: 'mobile',
+    links: { github: 'https://github.com/SUBHIN-TM/StaySpot' },
+  },
+  {
+    id: 'rag',
+    title: 'Local AI Document Q&A',
+    group: 'building',
+    status: 'Open source',
+    context: 'Personal project',
+    tagline: 'Private RAG pipeline',
+    summary:
+      'Ask questions about your PDFs and get answers from a local LLM. Nothing leaves the machine, so it works for private company documents.',
+    built: [
+      'Express API that parses PDFs and stores their embeddings in ChromaDB',
+      'Retrieval-augmented answers generated by a local model running on Ollama',
+    ],
+    tech: ['Node.js', 'Express', 'Ollama', 'ChromaDB', 'RAG'],
+    preview: 'ai',
+    links: { github: 'https://github.com/SUBHIN-TM/Ollama-Ai-RAG' },
+  },
   {
     id: 'shoezilla',
     title: 'Shoe Zilla',
-    category: 'Full Stack',
-    tagline: 'E-Commerce Platform',
-    description:
-      'A full-featured e-commerce website exclusively focused on selling branded shoes — complete with cart, checkout and order workflows.',
-    image: img('shoezilla.webp'),
-    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Redux'],
-    featured: true,
+    group: 'building',
+    status: 'Shipped',
+    context: 'Self Stack',
+    tagline: 'E-commerce platform',
+    summary:
+      'A multi-vendor e-commerce store for branded shoes, with separate admin, vendor and customer panels.',
+    built: [
+      'Cart, checkout, coupons and order workflows with Razorpay payments',
+      'Admin and vendor dashboards for products, categories, brands and banners',
+      'Google sign-in (Passport), JWT sessions and Cloudinary image uploads',
+      'Invoicing and automated email notifications across the order lifecycle',
+    ],
+    tech: ['Node.js', 'Express', 'Handlebars', 'MongoDB', 'Razorpay', 'Cloudinary'],
+    image: '/images/projects/shoezilla.webp',
+    preview: 'analytics',
     links: {
-      live: 'https://shoezilla.shop/',
       github: 'https://github.com/SUBHIN-TM/Shoe-Zilla',
       video:
         'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7192468058605604864?collapsed=1',
     },
   },
-  {
-    id: 'pickaticket',
-    title: 'Pick A Ticket',
-    category: 'Full Stack',
-    tagline: 'Movie Ticket Booking',
-    description:
-      'A MERN-stack application built for individual movie theatres to simplify the ticket booking process, featuring seat selection and a robust booking flow.',
-    image: img('PICKA.webp'),
-    tech: ['React', 'Redux', 'Node.js', 'MongoDB'],
-    featured: true,
-    links: {
-      live: 'https://pickaticket.vercel.app/',
-      github: 'https://github.com/SUBHIN-TM/PICK-A-TICKET-FRONT-END',
-      video:
-        'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7212327050324402176?collapsed=1',
-    },
-  },
-  {
-    id: 'weather',
-    title: 'Weather Forecast App',
-    category: 'Frontend',
-    tagline: 'React Application',
-    description:
-      'An optimized cities table with names, countries and time zones. Selecting a city reveals current weather plus a detailed forecast for that location.',
-    image: img('weather.webp'),
-    tech: ['React', 'Vite', 'REST API', 'CSS'],
-    featured: true,
-    links: {
-      live: 'https://react-weather-app-xi-vite.vercel.app/',
-      github: 'https://github.com/SUBHIN-TM/React-Weather-App',
-      video:
-        'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7186581415600308224?collapsed=1',
-    },
-  },
-  {
-    id: 'social-stream',
-    title: 'Social Stream',
-    category: 'Full Stack',
-    tagline: 'MERN Social Network',
-    description:
-      'A fully functional social platform — post images, like and comment, update profile pictures and receive notifications. Highly responsive and mobile optimized.',
-    image: img('social.webp'),
-    tech: ['React', 'Node.js', 'Express', 'MongoDB'],
-    featured: true,
-    links: {
-      live: 'https://social-stream-wine.vercel.app/',
-      github: 'https://github.com/SUBHIN-TM/Social-Stream-Front-End',
-      video:
-        'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7178368806774321153?collapsed=1',
-    },
-  },
-  {
-    id: 'gamestore',
-    title: 'Game Store',
-    category: 'Web Design',
-    tagline: 'Static Showcase Site',
-    description: 'A custom static website concept for a modern game store.',
-    image: img('gamestore.webp'),
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    featured: false,
-    links: { live: 'https://subhin-tm.github.io/Gamestore/' },
-  },
-  {
-    id: 'exmedia',
-    title: 'ExMedia',
-    category: 'Frontend',
-    tagline: 'React Static Design',
-    description: 'A polished React static design built for the ExMedia brand.',
-    image: img('EXMEDIA.webp'),
-    tech: ['React', 'CSS'],
-    featured: false,
-    links: {
-      live: 'https://ex-media-gold.vercel.app/',
-      github: 'https://github.com/SUBHIN-TM/ExMedia',
-    },
-  },
-  {
-    id: 'triumph',
-    title: 'Triumph Motorcycle',
-    category: 'Web Design',
-    tagline: 'Static Web Design',
-    description: 'A cinematic static landing page for Triumph Motorcycles.',
-    image: img('trium.webp'),
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    featured: false,
-    links: { live: 'https://subhin-tm.github.io/Triumph/' },
-  },
-  {
-    id: 'unibic',
-    title: 'Unibic',
-    category: 'Web Design',
-    tagline: 'Responsive Web Design',
-    description: 'A responsive marketing site concept for the Unibic brand.',
-    image: img('unibic.webp'),
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    featured: false,
-    links: { live: 'https://subhin-tm.github.io/Unibic/' },
-  },
-  {
-    id: 'ubisoft',
-    title: 'Ubisoft',
-    category: 'Web Design',
-    tagline: 'Static Web Design',
-    description: 'A gaming-inspired static web design tribute to Ubisoft.',
-    image: img('ubisoft.webp'),
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    featured: false,
-    links: { live: 'https://subhin-tm.github.io/Ubisoft/' },
-  },
-  {
-    id: 'heromotocorp',
-    title: 'Hero MotoCorp',
-    category: 'Web Design',
-    tagline: 'Static Web Design',
-    description: 'A bold static landing page concept for Hero MotoCorp.',
-    image: img('hero-logo.webp'),
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    featured: false,
-    links: { live: 'https://subhin-tm.github.io/Heromotocorp/' },
-  },
-  {
-    id: 'unclejohn',
-    title: 'Uncle John Icecreams',
-    category: 'Web Design',
-    tagline: 'Responsive Web Design',
-    description: 'A playful, responsive site for Uncle John Icecreams.',
-    image: img('uncle-john-banner.webp'),
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    featured: false,
-    links: { live: 'https://subhin-tm.github.io/UncleJohn/' },
-  },
-  {
-    id: 'pebble',
-    title: 'Pebble',
-    category: 'Web Design',
-    tagline: 'Static Web Design',
-    description: 'A minimalist static web design concept named Pebble.',
-    image: img('pebble.webp'),
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    featured: false,
-    links: { live: 'https://subhin-tm.github.io/Pebble/' },
-  },
-  {
-    id: 'memorygame',
-    title: 'Image Mapping Game',
-    category: 'JavaScript',
-    tagline: 'DOM Application',
-    description: 'A browser memory game built with DOM manipulation.',
-    image: img('ImageMappingGame.webp'),
-    tech: ['JavaScript', 'DOM', 'CSS'],
-    featured: false,
-    links: { live: 'https://subhin-tm.github.io/MemoryGame/' },
-  },
 ];
 
-export const projectCategories: ('All' | ProjectCategory)[] = [
-  'All',
-  'Full Stack',
-  'Frontend',
-  'Web Design',
-  'JavaScript',
+export const projectGroups: { key: ProjectGroup; title: string; subtitle: string }[] = [
+  {
+    key: 'work',
+    title: 'Professional work',
+    subtitle: 'Production systems I build and maintain at Interval Learning. Company code is private.',
+  },
+  {
+    key: 'building',
+    title: 'Products & side projects',
+    subtitle: 'Full products I’ve built on my own, with the source on GitHub.',
+  },
 ];
