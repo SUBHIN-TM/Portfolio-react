@@ -149,7 +149,7 @@ export const projects: Project[] = [
     context: 'Personal product',
     tagline: 'Interview prep that sticks',
     summary:
-      'An interview-prep app for me and my team. It teaches 85 full stack topics in simple English, links each idea to real projects, and brings flashcards back just before you would forget them.',
+      'An interview-prep app for me and my team. It teaches nearly 100 full stack topics in simple English, with diagrams and animations, links each idea to real projects, and brings flashcards back just before you would forget them.',
     built: [
       'Next.js 16 App Router with Server Components, Server Actions and streaming',
       'Spaced-repetition flashcards and per-person progress in PostgreSQL with Prisma',
@@ -157,7 +157,7 @@ export const projects: Project[] = [
       'Name login with a team code, read-only guest mode, dark and paper themes, mobile layout',
       'Self-hosted on an Ubuntu VPS with Nginx, PM2 and Let’s Encrypt HTTPS',
     ],
-    impact: '85 lessons and 1,100+ interview questions, live on my own server.',
+    impact: '98 lessons and 1,300+ interview questions, live at preppilot.trioga.in.',
     tech: ['Next.js 16', 'TypeScript', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'Zod'],
     preview: 'learn',
     links: { live: 'https://preppilot.trioga.in' },
