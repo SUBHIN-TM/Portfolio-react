@@ -11,7 +11,7 @@ export type ProjectGroup = 'work' | 'building';
 export type ProjectStatus = 'In production' | 'Completed' | 'Open source' | 'Shipped';
 
 /** Which illustrated preview to draw when there is no screenshot. */
-export type PreviewKind = 'hrms' | 'analytics' | 'form' | 'map' | 'mobile' | 'ai' | 'shop';
+export type PreviewKind = 'hrms' | 'analytics' | 'form' | 'map' | 'mobile' | 'ai' | 'shop' | 'learn';
 
 export interface Project {
   id: string;
@@ -142,6 +142,27 @@ export const projects: Project[] = [
     links: { github: 'https://github.com/SUBHIN-TM/TrackFleet' },
   },
   {
+    id: 'preppilot',
+    title: 'PrepPilot',
+    group: 'building',
+    status: 'In production',
+    context: 'Personal product',
+    tagline: 'Interview prep that sticks',
+    summary:
+      'An interview-prep app for me and my team. It teaches 85 full stack topics in simple English, links each idea to real projects, and brings flashcards back just before you would forget them.',
+    built: [
+      'Next.js 16 App Router with Server Components, Server Actions and streaming',
+      'Spaced-repetition flashcards and per-person progress in PostgreSQL with Prisma',
+      'Glossary engine: a custom rehype plugin explains 500+ hard words on hover or tap',
+      'Name login with a team code, read-only guest mode, dark and paper themes, mobile layout',
+      'Self-hosted on an Ubuntu VPS with Nginx, PM2 and Let’s Encrypt HTTPS',
+    ],
+    impact: '85 lessons and 1,100+ interview questions, live on my own server.',
+    tech: ['Next.js 16', 'TypeScript', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'Zod'],
+    preview: 'learn',
+    links: { live: 'https://preppilot.157-173-122-163.sslip.io' },
+  },
+  {
     id: 'parppidam',
     title: 'Parppidam',
     group: 'building',
@@ -211,6 +232,6 @@ export const projectGroups: { key: ProjectGroup; title: string; subtitle: string
   {
     key: 'building',
     title: 'Products & side projects',
-    subtitle: 'Full products I’ve built on my own, with the source on GitHub.',
+    subtitle: 'Full products I’ve built on my own, from idea to deployment.',
   },
 ];

@@ -284,7 +284,55 @@ function Shop() {
   );
 }
 
+function Learn() {
+  return (
+    <Window title="preppilot / lesson">
+      <div className="flex h-full gap-2">
+        <div className="flex flex-1 flex-col gap-2">
+          <div className="flex gap-0.5">
+            {Array.from({ length: 9 }, (_, i) => (
+              <span
+                key={i}
+                className="h-1 flex-1 rounded-full"
+                style={{ background: i < 2 ? 'rgb(52 211 153)' : i === 2 ? 'rgb(var(--accent))' : 'rgb(255 255 255 / 0.12)' }}
+              />
+            ))}
+          </div>
+          <div className={`${panel} flex-1 space-y-1.5 p-2.5`}>
+            <p className="text-[9px] font-semibold text-white">Think of it like…</p>
+            {line('92%', 0.2)}
+            <div className="flex items-center gap-1">
+              {line('30%', 0.2)}
+              <span className="rounded-sm px-0.5 text-[7px] text-white/80" style={{ borderBottom: '1px dotted rgb(var(--accent))' }}>
+                call stack
+              </span>
+              {line('28%', 0.2)}
+            </div>
+            <div className="w-[70%] rounded-md border border-white/10 bg-ink-900 p-1.5">
+              <p className="text-[7px] font-semibold text-white/85">list of functions running now</p>
+              <div className="mt-1">{line('85%', 0.15)}</div>
+            </div>
+          </div>
+        </div>
+        <div className="flex w-[34%] flex-col gap-2">
+          <div className={`${panel} flex-1 space-y-1.5 p-2`}>
+            <p className="text-[8px] text-white/45">Flashcard</p>
+            {line('90%', 0.3)}
+            {line('60%', 0.3)}
+          </div>
+          <div className="grid grid-cols-3 gap-1">
+            {['rgb(248 113 113 / 0.45)', 'rgb(251 191 36 / 0.45)', 'rgb(52 211 153 / 0.5)'].map((c) => (
+              <span key={c} className="h-3.5 rounded" style={{ border: `1px solid ${c}` }} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </Window>
+  );
+}
+
 const views: Record<PreviewKind, () => JSX.Element> = {
+  learn: Learn,
   shop: Shop,
   hrms: Hrms,
   analytics: Analytics,

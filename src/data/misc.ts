@@ -9,5 +9,5 @@ export const stats: Stat[] = [
   { value: 3, suffix: '+', label: 'Years building production apps' },
   { value: 300, suffix: '+', label: 'Employees using my portal daily' },
   { value: 4, suffix: '', label: 'Production systems at Interval Learning' },
-  { value: 3, suffix: '', label: 'Full products built on my own' },
+  { value: 4, suffix: '', label: 'Full products built on my own' },
 ];
