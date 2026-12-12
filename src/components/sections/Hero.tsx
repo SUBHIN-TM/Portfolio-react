@@ -256,7 +256,8 @@ export default function Hero() {
                     height={900}
                     loading="eager"
                     decoding="async"
-                    fetchPriority="high"
+                    // React 18 only forwards the lowercase DOM attribute.
+                    {...{ fetchpriority: 'high' }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" />
                 </div>

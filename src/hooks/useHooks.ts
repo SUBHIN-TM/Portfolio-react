@@ -37,10 +37,6 @@ export function useActiveSection(): string {
   const [active, setActive] = useState<string>('home');
 
   useEffect(() => {
-    const sections = navLinks
-      .map((l) => document.getElementById(l.id))
-      .filter(Boolean) as HTMLElement[];
-
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
@@ -51,8 +47,28 @@ export function useActiveSection(): string {
       { rootMargin: '-45% 0px -45% 0px', threshold: [0, 0.25, 0.5, 1] }
     );
 
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
+    // Sections below the hero are lazy-loaded, so they may not exist yet.
+    // Observe whatever is present now, and pick up the rest as they mount.
+    const observed = new Set<Element>();
+    const observeAvailable = () => {
+      for (const { id } of navLinks) {
+        const el = document.getElementById(id);
+        if (el && !observed.has(el)) {
+          observed.add(el);
+          observer.observe(el);
+        }
+      }
+      if (observed.size === navLinks.length) mutations.disconnect();
+    };
+
+    const mutations = new MutationObserver(observeAvailable);
+    mutations.observe(document.body, { childList: true, subtree: true });
+    observeAvailable();
+
+    return () => {
+      mutations.disconnect();
+      observer.disconnect();
+    };
   }, []);
 
   return active;

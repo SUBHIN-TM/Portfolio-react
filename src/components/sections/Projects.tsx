@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { forwardRef, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Github,
@@ -72,7 +72,7 @@ function VideoModal({
  */
 function useSpotlight() {
   const hasPointer = useHasPointer();
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement | null>(null);
 
   const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = ref.current;
@@ -194,18 +194,22 @@ function FeaturedProject({
 }
 
 /* ----------------------------- Grid Card ------------------------------- */
-function ProjectCard({
-  project,
-  onPlay,
-}: {
-  project: Project;
-  onPlay: (url: string) => void;
-}) {
+// forwardRef: AnimatePresence mode="popLayout" passes a ref to measure the card.
+const ProjectCard = forwardRef<
+  HTMLDivElement,
+  { project: Project; onPlay: (url: string) => void }
+>(function ProjectCard({ project, onPlay }, forwardedRef) {
   const { ref, onMouseMove } = useSpotlight();
+
+  const setRefs = (el: HTMLDivElement | null) => {
+    ref.current = el;
+    if (typeof forwardedRef === 'function') forwardedRef(el);
+    else if (forwardedRef) forwardedRef.current = el;
+  };
 
   return (
     <motion.div
-      ref={ref}
+      ref={setRefs}
       layout
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
@@ -293,7 +297,7 @@ function ProjectCard({
       </div>
     </motion.div>
   );
-}
+});
 
 /* ------------------------------ Section -------------------------------- */
 export default function Projects() {
