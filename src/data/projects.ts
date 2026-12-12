@@ -11,7 +11,7 @@ export type ProjectGroup = 'work' | 'building';
 export type ProjectStatus = 'In production' | 'Completed' | 'Open source' | 'Shipped';
 
 /** Which illustrated preview to draw when there is no screenshot. */
-export type PreviewKind = 'hrms' | 'analytics' | 'form' | 'map' | 'mobile' | 'ai';
+export type PreviewKind = 'hrms' | 'analytics' | 'form' | 'map' | 'mobile' | 'ai' | 'shop';
 
 export interface Project {
   id: string;
@@ -46,9 +46,9 @@ export const projects: Project[] = [
     group: 'work',
     status: 'In production',
     context: 'Interval Learning',
-    tagline: 'Internal operations platform',
+    tagline: 'Company portal for 300+ employees',
     summary:
-      'The company’s central portal for attendance, task tracking and day-to-day operations, used by 300+ employees. It replaced manual Excel workflows with centralised modules.',
+      'The website the whole company works from. 300+ employees use it every day to mark attendance, see their tasks and chat with their team. It replaced the Excel sheets the company used to run on.',
     built: [
       'Attendance, task-tracking and operations modules on React, Node.js and MySQL',
       'Reusable UI components and REST APIs that make each new module faster to ship',
@@ -68,9 +68,9 @@ export const projects: Project[] = [
     group: 'work',
     status: 'In production',
     context: 'Interval Learning',
-    tagline: 'Client-facing learning apps',
+    tagline: 'Lessons and progress for students',
     summary:
-      'Student-facing apps for lessons, progress and performance tracking, with interactive dashboards for students and staff.',
+      'Apps where students follow their lessons and see how well they are doing. Students and staff get clear charts that show progress and results over time.',
     built: [
       'Interactive dashboards with ApexCharts for lesson progress and performance',
       'Built in React and Next.js with a responsive UI',
@@ -86,9 +86,9 @@ export const projects: Project[] = [
     group: 'work',
     status: 'In production',
     context: 'Interval Learning',
-    tagline: 'In-house replacement for paid form tools',
+    tagline: 'Our own Google Forms',
     summary:
-      'A company-wide form builder: teams design forms, collect responses and export them, without sending data to third-party services.',
+      'Like Google Forms, but built for the company. Any team can create a form, collect answers and download them as Excel or PDF. The company stopped paying for outside form tools, and its data stays in-house.',
     built: [
       'Form designer with field validation using Formik and Yup',
       'Response management in MUI Data Grid with Excel and PDF export',
@@ -106,9 +106,9 @@ export const projects: Project[] = [
     group: 'work',
     status: 'In production',
     context: 'Interval Learning',
-    tagline: 'Web app + admin panel',
+    tagline: 'Support through pregnancy and early parenting',
     summary:
-      'A pregnancy and parenting web app with an admin panel, built as a typed monorepo.',
+      'A web app that supports parents through pregnancy and early parenting, with a separate admin panel for the team that runs it.',
     built: [
       'Next.js, TypeScript and Tailwind CSS in a monorepo shared by the app and admin panel',
       'Shared, Zod-validated types across the monorepo',
@@ -126,9 +126,9 @@ export const projects: Project[] = [
     group: 'building',
     status: 'Completed',
     context: 'Personal product',
-    tagline: 'Multi-tenant vehicle tracking SaaS',
+    tagline: 'Live school-bus tracking',
     summary:
-      'School-bus tracking, designed to expand to hospitals and companies. Drivers stream live GPS, parents watch the bus on a live map and get boarded, dropped and no-show alerts.',
+      'Parents see their child’s school bus moving on a live map. The driver’s phone shares the bus location, and parents get an alert when their child gets on, gets off, or misses the bus. Many schools can use it at once, each with its own private data.',
     built: [
       'Node.js/Express API with Prisma, PostgreSQL and Socket.IO for live location updates',
       'Multi-tenant data model: every query is isolated by tenant, trip events are append-only',
@@ -147,9 +147,9 @@ export const projects: Project[] = [
     group: 'building',
     status: 'Completed',
     context: 'Personal product',
-    tagline: 'Stays, roommates & rentals',
+    tagline: 'Find a room, roommate or rental',
     summary:
-      'Find your next stay, roommate or rental space. Seekers and owners use the mobile app; the web app hosts the public site and the admin dashboard.',
+      'An app for finding a place to stay. People search for rooms, roommates or rental spaces and chat directly with the owner. Owners list their places from the app, and an admin manages everything from a web dashboard.',
     built: [
       'Express REST API on PostgreSQL with real-time chat over Socket.IO',
       'Media uploads behind a storage interface, using S3 presigned URLs',
@@ -166,9 +166,9 @@ export const projects: Project[] = [
     group: 'building',
     status: 'Open source',
     context: 'Personal project',
-    tagline: 'Private RAG pipeline',
+    tagline: 'Ask questions about your PDFs',
     summary:
-      'Ask questions about your PDFs and get answers from a local LLM. Nothing leaves the machine, so it works for private company documents.',
+      'Upload PDFs and ask questions about them in plain English. An AI model running on your own computer reads the documents and answers, so private files never go online.',
     built: [
       'Express API that parses PDFs and stores their embeddings in ChromaDB',
       'Retrieval-augmented answers generated by a local model running on Ollama',
@@ -183,9 +183,9 @@ export const projects: Project[] = [
     group: 'building',
     status: 'Shipped',
     context: 'Self Stack',
-    tagline: 'E-commerce platform',
+    tagline: 'Online shoe store',
     summary:
-      'A multi-vendor e-commerce store for branded shoes, with separate admin, vendor and customer panels.',
+      'An online shoe store where many sellers list their products. Customers browse, add to cart and pay online, sellers manage their own products, and an admin runs the whole store.',
     built: [
       'Cart, checkout, coupons and order workflows with Razorpay payments',
       'Admin and vendor dashboards for products, categories, brands and banners',
@@ -193,8 +193,7 @@ export const projects: Project[] = [
       'Invoicing and automated email notifications across the order lifecycle',
     ],
     tech: ['Node.js', 'Express', 'Handlebars', 'MongoDB', 'Razorpay', 'Cloudinary'],
-    image: '/images/projects/shoezilla.webp',
-    preview: 'analytics',
+    preview: 'shop',
     links: {
       github: 'https://github.com/SUBHIN-TM/Shoe-Zilla',
       video:

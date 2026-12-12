@@ -251,7 +251,41 @@ function Ai() {
   );
 }
 
+function Shop() {
+  return (
+    <Window title="store / shoes">
+      <div className="flex h-full flex-col gap-2">
+        <div className="flex items-center gap-2">
+          <div className="flex-1 rounded-md border border-white/10 bg-white/[0.03] p-1.5">{line('35%', 0.12)}</div>
+          <span className="flex items-center gap-1 rounded-md px-2 py-1 text-[8px] font-semibold text-white" style={{ background: 'rgb(var(--accent))' }}>
+            Cart · 2
+          </span>
+        </div>
+        <div className="grid min-h-0 flex-1 grid-cols-3 gap-2">
+          {['₹2,499', '₹3,199', '₹1,899'].map((price, i) => (
+            <div key={price} className={`${panel} flex flex-col gap-1.5 p-1.5`}>
+              <div
+                className="min-h-0 flex-1 rounded-md"
+                style={{
+                  background:
+                    i === 1
+                      ? 'linear-gradient(135deg, rgb(var(--cyber) / 0.55), rgb(var(--accent) / 0.4))'
+                      : 'linear-gradient(135deg, rgb(var(--accent) / 0.55), rgb(var(--cyber) / 0.35))',
+                }}
+              />
+              {line('70%', 0.3)}
+              <p className="text-[9px] font-bold text-white">{price}</p>
+              <div className="h-3.5 rounded border border-white/15 text-center text-[7px] leading-[0.85rem] text-white/60">Add to cart</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Window>
+  );
+}
+
 const views: Record<PreviewKind, () => JSX.Element> = {
+  shop: Shop,
   hrms: Hrms,
   analytics: Analytics,
   form: FormBuilder,
