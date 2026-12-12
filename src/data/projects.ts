@@ -160,7 +160,7 @@ export const projects: Project[] = [
     impact: '85 lessons and 1,100+ interview questions, live on my own server.',
     tech: ['Next.js 16', 'TypeScript', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'Zod'],
     preview: 'learn',
-    links: { live: 'https://preppilot.157-173-122-163.sslip.io' },
+    links: { live: 'https://preppilot.trioga.in' },
   },
   {
     id: 'parppidam',
